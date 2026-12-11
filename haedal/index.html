@@ -220,13 +220,13 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .tnote{font-size:12px;color:var(--sub);margin-top:8px}
 
 /* 알림 카드·축하 */
-#read{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:60;width:min(760px,calc(100% - 24px));background:#26384A;color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:transform .25s;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#read{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:60;width:min(760px,calc(100% - 24px));background:#26384A;color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #read.on{transform:translate(-50%,0)}
 #read .rt{flex:1}
 #read .rtag{font-size:12px;opacity:.7;margin-bottom:4px}
 #read .rtext{font-size:22px;line-height:1.55}
-#read.bump{animation:bump .35s ease-out}
-@keyframes bump{0%{transform:translate(-50%,0) scale(.97)}60%{transform:translate(-50%,0) scale(1.02)}100%{transform:translate(-50%,0) scale(1)}}
+#read .rtext.swap{animation:rswap .22s ease-out}
+@keyframes rswap{from{opacity:0}to{opacity:1}}
 #read button{font-family:var(--display);font-size:18px;background:var(--lemon);color:#26384A;border-radius:14px;padding:12px 16px;white-space:nowrap}
 #pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
 #pop span{font-size:150px;opacity:0}
@@ -522,21 +522,24 @@ const save = ()=>localStorage.setItem(GAME_KEY, JSON.stringify(st));
    ===================================================================== */
 let cur = null, sayTok = 0, idleWaiters = [];
 const readEl = document.getElementById('read');
+let readHideT=0; const hideRead=()=>{ clearTimeout(readHideT); readHideT=setTimeout(()=>readEl.classList.remove('on'),180); };
 function markPlaying(id,on){ document.querySelectorAll(`[data-say="${id}"],[data-line="${id}"]`).forEach(e=>e.classList.toggle('playing',on)); }
 function releaseIdle(){ const w=idleWaiters; idleWaiters=[]; w.forEach(f=>f()); }
 function say(id){
   return new Promise(res=>{
     if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); }
     const tok = ++sayTok; cur = {tok,id,res}; markPlaying(id,true);
-    const end = ()=>{ if(cur && cur.tok===tok){ cur=null; markPlaying(id,false); readEl.classList.remove('on'); res(); releaseIdle(); } };
-    readEl.querySelector('.rtext').textContent = L[id]||id;
-    readEl.classList.add('on'); readEl.classList.remove('bump'); void readEl.offsetWidth; readEl.classList.add('bump');
+    const end = ()=>{ if(cur && cur.tok===tok){ cur=null; markPlaying(id,false); hideRead(); res(); releaseIdle(); } };
+    clearTimeout(readHideT);
+    const rt = readEl.querySelector('.rtext'); rt.textContent = L[id]||id;
+    if(readEl.classList.contains('on')){ rt.classList.remove('swap'); void rt.offsetWidth; rt.classList.add('swap'); }
+    else readEl.classList.add('on');
     document.getElementById('readdone').onclick = end;
     if(AUTO.has(id)) setTimeout(end, 1500);
   });
 }
 function idle(){ return cur ? new Promise(r=>idleWaiters.push(r)) : Promise.resolve(); }
-function hush(){ if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } readEl.classList.remove('on'); releaseIdle(); }
+function hush(){ if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } clearTimeout(readHideT); readEl.classList.remove('on'); releaseIdle(); }
 
 /* 효과음 (짧은 신호음만) */
 let ac=null;
