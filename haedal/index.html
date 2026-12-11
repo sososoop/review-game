@@ -79,7 +79,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .strip{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;margin-bottom:12px}
 .pcard{position:relative;background:#fff;border:3px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .25s,border-color .25s,opacity .3s}
 .pcard .pn{position:absolute;top:-10px;left:-8px;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);font-size:16px;display:grid;place-items:center}
-.pcard .pa{width:100%;max-width:150px}
+.pcard .pa{width:100%;max-width:150px;border-radius:12px;overflow:hidden}
 .pcard .cap{font-size:13px;line-height:1.45;color:#4A5C6E;text-align:left}
 .pcard.hidden{opacity:0;transform:translateY(14px);pointer-events:none}
 .pcard.playing{border-color:var(--teal);transform:translateY(-4px);box-shadow:0 0 0 5px rgba(47,143,157,.25)}
@@ -211,6 +211,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 /* 4정거장 */
 .speak{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px}
 .speak .sa{width:100%}
+.speak .sa svg{border-radius:14px;overflow:hidden}
 .speak .sq{display:flex;align-items:center;gap:12px}
 .speak .sqt{font-size:15px;color:var(--sub);line-height:1.5}
 .tbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
@@ -500,6 +501,13 @@ ART.spk_g = `<path d="M18 46 H38 L62 24 V96 L38 74 H18Z" fill="#2F8F9D"/><path d
 ART.O = `<circle cx="60" cy="60" r="40" fill="none" stroke="#2F8F9D" stroke-width="14"/>`;
 ART.X = `<path d="M26 26 L94 94 M94 26 L26 94" stroke="#E8414E" stroke-width="14" stroke-linecap="round"/>`;
 ART.logo = `<circle cx="60" cy="60" r="56" fill="#FFF5CF"/>${ctr(60,62,.82,ART.magnifier)}`;
+// 삽화 그림 파일(img/*.webp)로 바꾸기 — 그림이 있는 것은 SVG 대신 그림을 쓴다
+const IMG_ART = ['sotter','otter','seal','beaver','penguin','fur','air','fat','sun','sfur','sealfur','warm',
+  'c_a1','c_a2','c_a3','c_a4','c_a5','c_b1','c_b2','c_b3','c_b4','c_b5','c_b6','p_news'];
+IMG_ART.forEach(n=>{ ART[n]=`<image href="img/${n}.webp" x="0" y="0" width="120" height="120"/>`; });
+ART.p_s3 = ART.c_b3;
+ART.p_s2 = `${sc(-2,24,.66,ART.sotter)}<g>${[0,1,2,3].map(i=>`<circle cx="102" cy="${102-i*26}" r="12" fill="#FFF5CF" stroke="#E8782E" stroke-width="3"/>${ctr(102,102-i*26,.18,ART.sotter)}`).join('')}</g>`;
+IMG_ART.forEach(n=>{ const im=new Image(); im.src=`img/${n}.webp`; });
 const art = (name,cls='')=>`<svg class="art ${cls}" viewBox="0 0 120 120" aria-hidden="true">${ART[name]||''}</svg>`;
 
 /* =====================================================================
