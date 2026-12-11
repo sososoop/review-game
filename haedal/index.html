@@ -230,6 +230,11 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 /* 알림 카드·축하 */
 #read{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:60;width:min(760px,calc(100% - 24px));background:#26384A;color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #read.on{transform:translate(-50%,0)}
+#read .btns{display:flex;gap:8px;align-items:center}
+#read .ra{background:#3E5670;color:#fff;min-width:52px}
+.vmode{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 12px}
+.vm{font-size:17px;background:#fff;color:#26384A;border:2px solid #C9BFA8;border-radius:14px;padding:10px 14px;min-height:48px}
+.vm.on{border-color:#2F8F9D;background:#E3F4F1;font-weight:700}
 #read .rt{flex:1}
 #read .rtag{font-size:12px;opacity:.7;margin-bottom:4px}
 #read .rtext{font-size:22px;line-height:1.55}
@@ -290,7 +295,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
   .bubble{min-width:0}
   #read{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}
   #read .rtext{font-size:19px}
-  #read button{align-self:flex-end}
+  #read .btns{align-self:flex-end}
   .top h1{font-size:18px}
   .stamps span{width:26px;height:26px}
 }
@@ -308,7 +313,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
   <button class="mapbtn" id="mapbtn" aria-label="지도"></button>
 </header>
 <main id="app"></main>
-<div id="read" role="status" aria-live="polite"><div class="rt"><div class="rtag">🗣 보호자님, 이 글을 소리 내어 읽어 주세요</div><div class="rtext"></div></div><button id="readdone">읽어 줬어요 ▶</button></div>
+<div id="read" role="status" aria-live="polite"><div class="rt"><div class="rtag">🗣 보호자님, 이 글을 소리 내어 읽어 주세요</div><div class="rtext"></div></div><div class="btns"><button id="readagain" class="ra" hidden aria-label="다시 듣기">🔁</button><button id="readdone">읽어 줬어요 ▶</button></div></div>
 <div id="pop"><span></span></div>
 
 <script>
@@ -575,7 +580,7 @@ const art = (name,cls='')=>`<svg class="art ${cls}" viewBox="0 0 120 120" aria-h
    3) 저장
    ===================================================================== */
 // 저장값이 깨져 있어도 게임은 열린다: 맞는 칸만 골라 읽는다
-const st = {stamps:{}, log:[], set:{captions:true, tiles:false}};
+const st = {stamps:{}, log:[], set:{captions:true, tiles:false, voice:true}};
 let saveOK = true;
 try{
   const raw = JSON.parse(localStorage.getItem(GAME_KEY)||'{}');
@@ -585,13 +590,14 @@ try{
     if(raw.set && typeof raw.set==='object'){
       if(typeof raw.set.captions==='boolean') st.set.captions=raw.set.captions;
       if(typeof raw.set.tiles==='boolean') st.set.tiles=raw.set.tiles;
+      if(typeof raw.set.voice==='boolean') st.set.voice=raw.set.voice;
     }
   }
 }catch(e){}
 const save = ()=>{ try{ localStorage.setItem(GAME_KEY, JSON.stringify(st)); saveOK=true; }catch(e){ saveOK=false; } };
 
 /* =====================================================================
-   4) 말: 녹음 없이 '보호자가 읽어 주세요' 카드로 나온다
+   4) 말: AI 목소리(aud/<줄 id>.mp3)로 들려준다. 끄면 '보호자가 읽어 주세요' 카드로 나온다
    ===================================================================== */
 // flow=true 인 말은 게임 진행에 꼭 필요한 말이다. 다시 듣기 버튼으로 다른 카드가 끼어들면
 // 그 말은 잠깐 미뤄 두었다가, 끼어든 카드를 읽고 나면 다시 띄운다(건너뛰지 않게).
@@ -602,17 +608,45 @@ if(window.ResizeObserver) new ResizeObserver(()=>document.documentElement.style.
 let readHideT=0; const hideRead=()=>{ clearTimeout(readHideT); readHideT=setTimeout(()=>readEl.classList.remove('on'),180); };
 function markPlaying(id,on){ document.querySelectorAll(`[data-say="${id}"],[data-line="${id}"]`).forEach(e=>e.classList.toggle('playing',on)); }
 function releaseIdle(){ const w=idleWaiters; idleWaiters=[]; w.forEach(f=>f()); }
+/* AI 목소리 — 줄 id 마다 mp3 한 개. 다 들으면 저절로 넘어간다. 파일을 못 틀면 그 줄만 보호자 읽기 카드로 바뀐다. */
+const AUD_BASE = 'aud/'; // 소소숲 사이트판은 '/audio/literacy/<slug>/'
+const AUD = new Audio(); AUD.preload = 'auto';
+let audTok = 0, audUnlocked = false;
+const voiceOn = ()=>st.set.voice!==false;
+const rtag = readEl.querySelector('.rtag'), rdone = document.getElementById('readdone'), ragain = document.getElementById('readagain');
+function setReadMode(v){
+  rtag.textContent = v ? '🔊 잘 들어 보세요' : '🗣 보호자님, 이 글을 소리 내어 읽어 주세요';
+  rdone.textContent = v ? '넘기기 ▶' : '읽어 줬어요 ▶'; ragain.hidden = !v; }
+function stopAud(){ audTok++; AUD.onended = AUD.onerror = null; try{ AUD.pause(); }catch(e){} }
+function playLine(c){
+  stopAud(); const t = audTok;
+  const fail = ()=>{ if(t!==audTok || cur!==c) return; setReadMode(false); if(AUTO.has(c.id)) setTimeout(()=>finishCard(c), 1500); };
+  AUD.onended = ()=>{ if(t===audTok && cur===c) setTimeout(()=>{ if(cur===c) finishCard(c); }, 300); };
+  AUD.onerror = fail;
+  AUD.muted = false; AUD.src = AUD_BASE + c.id + '.mp3';
+  try{ const pr = AUD.play(); if(pr && pr.catch) pr.catch(fail); }catch(e){ fail(); }
+}
+// 아이폰·아이패드는 손가락으로 누른 순간에 소리를 한 번 열어 둬야 뒤에서 저절로 나온다
+function unlockAud(){
+  if(audUnlocked || !voiceOn()) return; audUnlocked = true; const t0 = audTok;
+  try{ AUD.muted = true; AUD.src = AUD_BASE + 'map.mp3'; const pr = AUD.play();
+    const done = ()=>{ if(audTok===t0){ AUD.pause(); AUD.muted = false; } };
+    if(pr && pr.then) pr.then(done, done); else done(); }catch(e){ AUD.muted = false; }
+}
+document.addEventListener('pointerdown', unlockAud, true);
+ragain.onclick = ()=>{ if(cur && voiceOn()){ if(Q) Q.replays++; playLine(cur); } };
 function openCard(c){
   cur=c; markPlaying(c.id,true); clearTimeout(readHideT);
   readText.textContent = L[c.id]||c.id;
   if(readEl.classList.contains('on')){ readText.classList.remove('swap'); void readText.offsetWidth; readText.classList.add('swap'); }
   else readEl.classList.add('on');
   shownAt = Date.now();
-  if(AUTO.has(c.id)) setTimeout(()=>finishCard(c), 1500);
+  setReadMode(voiceOn());
+  if(voiceOn()) playLine(c); else if(AUTO.has(c.id)) setTimeout(()=>finishCard(c), 1500);
 }
 function finishCard(c){
   if(cur!==c) return;
-  cur=null; markPlaying(c.id,false); c.res();
+  stopAud(); cur=null; markPlaying(c.id,false); c.res();
   if(held){ const h=held; held=null; openCard(h); return; }
   hideRead(); releaseIdle();
 }
@@ -626,7 +660,7 @@ function say(id, flow=false){
 // 카드가 막 바뀐 직후의 손가락 두 번 누르기는 무시한다(다음 카드를 건너뛰지 않게)
 document.getElementById('readdone').onclick = ()=>{ if(cur && Date.now()-shownAt>450) finishCard(cur); };
 function idle(){ return cur ? new Promise(r=>idleWaiters.push(r)) : Promise.resolve(); }
-function hush(){ if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } if(held){ held.res(); held=null; }
+function hush(){ stopAud(); if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } if(held){ held.res(); held=null; }
   clearTimeout(readHideT); readEl.classList.remove('on'); releaseIdle(); }
 // 긴 말(SEQ) 다시 듣기: 여러 장을 차례로. 다른 카드가 끼어들면 멈춘다.
 let seqTok = 0;
@@ -696,12 +730,14 @@ function home(){
   $('#toptitle').textContent = '귀로 읽는 탐정단';
   app.innerHTML = `<div class="home"><div class="big-logo">${art('logo')}</div><h2>귀로 읽는 탐정단</h2><div class="sub">${GAME_TITLE}</div>
     <div class="guide"><b>보호자님께</b>
-      <ol><li>아이 옆에 앉아 주세요. 화면 아래에 <b>까만 글 상자</b>가 나오면 소리 내어 읽어 주고 <b>'읽어 줬어요'</b>를 눌러 주세요.</li>
-      <li>아이는 글자를 읽지 않고, <b>듣고 그림을 눌러서</b> 풀어요. 틀려도 답을 알려 주지 말고, 스피커 버튼을 눌러 한 번 더 읽어 주세요.</li>
+      <ol>${voiceOn()?`<li>아이 옆에 앉아 주세요. 말은 <b>AI 목소리</b>가 읽어 주고, 화면 아래 <b>까만 글 상자</b>에 같은 글이 나와요. 소리가 안 나면 소리 크기와 무음 모드를 확인하거나, 아래에서 <b>'보호자가 읽어 주기'</b>를 골라 주세요.</li>`:`<li>아이 옆에 앉아 주세요. 화면 아래에 <b>까만 글 상자</b>가 나오면 소리 내어 읽어 주고 <b>'읽어 줬어요'</b>를 눌러 주세요.</li>`}
+      <li>아이는 글자를 읽지 않고, <b>듣고 그림을 눌러서</b> 풀어요. 틀려도 답을 알려 주지 말고, 스피커 버튼을 눌러 한 번 더 들려주세요.</li>
       <li>4번 정거장에서는 아이가 말로 설명하고, 보호자님이 버튼을 눌러 주세요. 마지막에는 처음 듣는 짧은 글로 대상 찾기를 한 번 더 해요.</li>
       <li>15~20분쯤 걸려요. 다 끝나면 인증서 화면과 '기록'을 선생님께 보내 주세요.</li></ol></div>
+    <div class="vmode" role="group" aria-label="읽어 주는 방법"><button class="vm ${voiceOn()?'on':''}" data-v="1" aria-pressed="${voiceOn()}">🔊 AI 목소리로 듣기</button><button class="vm ${voiceOn()?'':'on'}" data-v="0" aria-pressed="${!voiceOn()}">🗣 보호자가 읽어 주기</button></div>
     <button class="startbtn" id="start">시작 ▶</button>
-    <div class="note">기록 보기: 왼쪽 위 돋보기를 길게 누르세요.<br>글은 에너지경제 기사(2026년 12월, 알래스카 해달 이야기)와 해달에 대해 알려진 사실을 바탕으로 쉬운 말로 새로 썼어요.<br>소소숲 · 언어재활사 이승윤</div></div>`;
+    <div class="note">기록 보기: 왼쪽 위 돋보기를 길게 누르세요.<br>글은 에너지경제 기사(2026년 12월, 알래스카 해달 이야기)와 해달에 대해 알려진 사실을 바탕으로 쉬운 말로 새로 썼어요.<br>말소리는 AI로 만든 목소리예요(Dreamina · ElevenLabs).<br>소소숲 · 언어재활사 이승윤</div></div>`;
+  app.querySelectorAll('.vm').forEach(b=>b.onclick=()=>{ st.set.voice = b.dataset.v==='1'; save(); home(); });
   $('#start').onclick = async ()=>{ tone([1],'sine',.01,0,.0001); const t=flowTok;
     await Promise.race([imgReady, sleep(4000)]); if(t!==flowTok) return;
     await say('hello',true); await idle(); if(t===flowTok) showMap(); };
@@ -1122,10 +1158,12 @@ function paintTP(){
     tb.innerHTML=`<h3>보이기</h3>
       <label class="setrow"><input type="checkbox" id="cap" ${st.set.captions?'checked':''}> 그림 카드 아래에 문장 글자 보이기</label>
       <label class="setrow"><input type="checkbox" id="tiles" ${st.set.tiles?'checked':''}> 3정거장 끝에 '해달' 글자 딱지 놓기 넣기</label>
+      <h3>말소리</h3><label class="setrow"><input type="checkbox" id="voice" ${voiceOn()?'checked':''}> AI 목소리로 읽어 주기 (끄면 보호자님이 글 상자를 읽어 줘요)</label>
       <h3>진행</h3><p class="help">도장: ${STATIONS.map(s=>`${s.no}${st.stamps[s.id]?'✔':'–'}`).join(' · ')}</p>
       <button class="sbtn" id="rst">도장 모두 지우기(처음부터)</button>`;
     $('#cap').onchange=e=>{ st.set.captions=e.target.checked; save(); };
     $('#tiles').onchange=e=>{ st.set.tiles=e.target.checked; save(); };
+    $('#voice').onchange=e=>{ st.set.voice=e.target.checked; save(); if(!e.target.checked) stopAud(); };
     $('#rst').onclick=()=>{ if(confirm('도장을 모두 지울까요? 기록은 남아요.')){ st.stamps={}; save(); paintTP(); } };
   }
 }
