@@ -89,7 +89,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .strip.compact .pcard{padding:6px 4px}
 .nocap .cap{display:none!important}
 .kw{font-weight:400}
-.strip.reveal .kw{background:var(--lemon-soft);color:#A05A00;border-radius:4px;padding:0 2px;box-shadow:0 0 0 2px var(--lemon) inset}
+.newlines.reveal .kw,.strip.reveal .kw{background:var(--lemon-soft);color:#A05A00;border-radius:4px;padding:0 2px;box-shadow:0 0 0 2px var(--lemon) inset}
 .flash{animation:flash 1.1s ease-in-out 2}
 @keyframes flash{0%,100%{box-shadow:0 0 0 0 rgba(232,120,46,0)}50%{box-shadow:0 0 0 10px rgba(232,120,46,.45);border-color:var(--coral)}}
 
@@ -218,6 +218,11 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .tbtn{font-family:var(--display);font-size:18px;border-radius:14px;padding:12px 18px;background:var(--mint);color:#fff;box-shadow:0 4px 0 #1E7A52}
 .tbtn.help{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 #E2D7BF}
 .tnote{font-size:13px;color:var(--sub);margin-top:8px}
+.newlines{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.nl{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:#EEF2F6;border-radius:14px;padding:8px 12px;min-height:48px;font-size:15px;line-height:1.5}
+.nl .nn{width:30px;height:30px;flex:none;border-radius:50%;background:var(--navy);color:#fff;font-family:var(--display);display:grid;place-items:center}
+.nl.playing{box-shadow:0 0 0 3px var(--teal) inset}
+#newpick{margin-top:14px}
 .ex{margin-top:12px;background:#F6F1E4;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6}
 .ex summary{cursor:pointer;color:var(--navy);min-height:32px;display:flex;align-items:center}
 .ex p{margin:6px 0}.ex .exn{color:var(--sub);font-size:13px}
@@ -395,6 +400,20 @@ const L = {
   s4_p2:'세 번째 정거장 글은 무엇을 설명하는 글이었나요? 해달을 따뜻하게 지켜 주는 것은 무엇이었나요?',
   s4_p3a:'진짜 뉴스 이야기예요. 알래스카 바다에서 엄마와 떨어진 아기 해달 네 마리가 구조됐어요. 아기 해달들은 바다로 돌아가지 못하고, 일본의 한 수족관에서 살게 됐대요.',
   s4_p3b:'아기 해달은 엄마에게서 먹이 잡는 법과 털 손질하는 법을 배워요. 앞에서 들은 털 이야기를 떠올려 보세요. 털 손질을 못 하면 왜 바다에서 살기 어려울까요?',
+  // 마지막 도전: 처음 듣는 글(이름 없이 '이 동물'로만 설명) — 헤엄 단서만으로는 물개·해달과 구별되지 않게 만들었다
+  s4_n_intro:'마지막 도전이에요! 처음 듣는 짧은 글을 들려줄게요. 이 글에는 동물 이름이 나오지 않아요. 무엇을 설명하는지 잘 들어 보세요.',
+  n1:'이 동물은 바닷속에서 헤엄을 아주 잘 쳐요.',
+  n2:'이 동물은 날개가 있지만, 하늘을 날지는 못해요.',
+  n3:'헤엄칠 때는 날개를 힘차게 휘저어서 앞으로 나아가요.',
+  n4:'이 동물의 몸은 검은색과 흰색 깃털로 덮여 있어요.',
+  s4_n_q:'이 글이 설명하는 대상은 무엇일까요? 그림을 골라 보세요.',
+  s4_n_seal:'물개도 바다에서 헤엄을 잘 쳐요. 그런데 물개에게 날개가 있나요? 날개 이야기를 다시 들어 봐요.',
+  s4_n_sotter:'해달도 바다에서 헤엄을 잘 쳐요. 그런데 해달의 몸은 깃털이 아니라 털로 덮여 있었지요. 깃털 이야기를 다시 들어 봐요.',
+  s4_n_beaver:'비버에게 날개와 깃털이 있나요? 글을 다시 들어 봐요.',
+  s4_n_hint:'반짝이는 말을 잘 들어 보세요. 날개와 깃털이 있는 동물은 누구일까요?',
+  s4_n_ans1:'맞아요, 펭귄이에요! 이 글에는 펭귄이라는 이름이 한 번도 나오지 않았어요. 그 대신 이 동물이라는 말이 계속 나왔지요.',
+  s4_n_ans2:'이름이 나오지 않아도, 설명을 하나하나 잘 들으면 무엇을 설명하는지 찾을 수 있어요.',
+  s4_n_why:'어떤 말을 듣고 펭귄인 줄 알았나요? 하나만 말해도 좋아요.',
   s4_end:'탐정 도장 네 개를 모두 모았어요! 다음에 설명하는 글을 들을 때도 무엇을 설명하는지 귀 기울여 찾아봐요.',
 };
 /*END LINES*/
@@ -403,12 +422,13 @@ const GAME_KEY = 'ear-detective-haedal';
 const GAME_TITLE = '설명하는 대상 찾기 · 해달';
 const AUTO = new Set(['good1','good2','good3']);   // 짧은 칭찬은 잠깐 보였다가 저절로 넘어간다
 // 긴 말은 짧은 카드 여러 장으로 나눠 읽는다
-const SEQ = {s1_lesson:['s1_lesson1','s1_lesson2'], s4_p3:['s4_p3a','s4_p3b']};
+const SEQ = {s1_lesson:['s1_lesson1','s1_lesson2'], s4_p3:['s4_p3a','s4_p3b'], s4_new:['n1','n2','n3','n4'], s4_n_ans:['s4_n_ans1','s4_n_ans2']};
 const textOf = id=>SEQ[id] ? SEQ[id].map(x=>L[x]).join(' ') : (L[id]||id);
 // 4정거장 보호자용 예시 답
 const EX = {
   s4_p1:'해달이에요. 글에 해달이라는 말이 가장 많이(네 번) 나왔어요.',
   s4_p2:'해달의 털이에요. 촘촘한 털과 털 사이에 갇힌 공기가 따뜻하게 지켜 줘요.',
+  s4_n_why:'날개가 있는데 하늘을 날지 못한다고 했어요. / 날개를 휘저어 헤엄친다고 했어요. / 검은색과 흰색 깃털로 덮여 있다고 했어요. 이 가운데 하나만 말해도 맞아요. "헤엄을 잘 친다"만 말하면, 물개나 해달도 헤엄을 잘 치는데 어떻게 알았는지 한 번 더 물어봐 주세요.',
   s4_p3:'털을 손질하지 못하면 털이 엉키거나 더러워져서 공기를 가두지 못해요. 그러면 차가운 바다에서 몸이 차가워져요.',
 };
 
@@ -678,7 +698,7 @@ function home(){
     <div class="guide"><b>보호자님께</b>
       <ol><li>아이 옆에 앉아 주세요. 화면 아래에 <b>까만 글 상자</b>가 나오면 소리 내어 읽어 주고 <b>'읽어 줬어요'</b>를 눌러 주세요.</li>
       <li>아이는 글자를 읽지 않고, <b>듣고 그림을 눌러서</b> 풀어요. 틀려도 답을 알려 주지 말고, 스피커 버튼을 눌러 한 번 더 읽어 주세요.</li>
-      <li>4번 정거장에서는 아이가 말로 설명하고, 보호자님이 버튼을 눌러 주세요.</li>
+      <li>4번 정거장에서는 아이가 말로 설명하고, 보호자님이 버튼을 눌러 주세요. 마지막에는 처음 듣는 짧은 글로 대상 찾기를 한 번 더 해요.</li>
       <li>15~20분쯤 걸려요. 다 끝나면 인증서 화면과 '기록'을 선생님께 보내 주세요.</li></ol></div>
     <button class="startbtn" id="start">시작 ▶</button>
     <div class="note">기록 보기: 왼쪽 위 돋보기를 길게 누르세요.<br>글은 에너지경제 기사(2026년 12월, 알래스카 해달 이야기)와 해달에 대해 알려진 사실을 바탕으로 쉬운 말로 새로 썼어요.<br>소소숲 · 언어재활사 이승윤</div></div>`;
@@ -1014,24 +1034,49 @@ async function tilesStep(work){
   qEnd();
 }
 
+async function speakStep(work,line,artName,key,label){
+  qStart(key,label);
+  work.innerHTML = `<div class="speak"><span class="sa">${art(artName)}</span><div><div class="sq"><button class="say" data-say="${line}" aria-label="질문 다시 읽어 주기">${sayIcon}</button><span class="sqt">${textOf(line)}</span></div>
+    <details class="ex"><summary>보호자용 예시 답 보기</summary><p>${EX[line]}</p><p class="exn">비슷한 뜻이면 맞아요. 아이가 막히면 그림이나 앞 정거장 카드를 함께 보며 다시 물어봐 주세요.</p></details>
+    <div class="tbtns"><button class="tbtn" data-v="self">🗣 스스로 말했어요</button><button class="tbtn help" data-v="help">🤝 도움 받아 말했어요</button><button class="tbtn help" data-v="later">⏸ 아직 어려워요</button></div>
+    <div class="tnote">아이가 말한 다음 보호자님이 눌러 주세요 · 기록에 남아요</div></div></div>`;
+  await sayW(line);
+  const el=await waitAny(work,'.tbtn'); const v=el.dataset.v;
+  qTry(v==='self'); if(Q) Q.note={self:'스스로',help:'도움 받아',later:'아직 어려움'}[v];
+  if(v==='later') pick(); else ding();
+  qEnd();
+}
+
+// 마지막 도전: 처음 듣는 글에서 대상 찾기(이름이 나오지 않는 글)
+async function newPassageStep(work){
+  setAsk('s4_n_intro');
+  const kwN = t=>t.replace(/(날개|깃털)/g,'<b class="kw">$1</b>');
+  work.innerHTML = `<div class="speak"><span class="sa">${art('magnifier')}</span><div><div class="sq"><button class="say" data-say="s4_new" aria-label="글 처음부터 다시 읽어 주기">${sayIcon}</button><span class="sqt">처음 듣는 글 · 줄을 누르면 그 문장을 다시 읽어 줘요</span></div>
+    <ol class="newlines" id="newlines">${SEQ.s4_new.map((id,i)=>`<li><button class="nl" data-say="${id}"><span class="nn">${i+1}</span><span class="cap">${kwN(L[id])}</span></button></li>`).join('')}</ol></div></div>
+    <div id="newpick"></div>`;
+  qStart('s4-new-listen','마지막 도전 · 처음 듣는 글 듣기');
+  await sayW('s4_n_intro');
+  await sayW('s4_new');
+  qEnd();
+  const lines=$('#newlines');
+  await pickStep($('#newpick'),{key:'s4-new-pick',label:'마지막 도전 · 처음 듣는 글의 대상',ask:'s4_n_q',answer:'peng',
+    choices:[{k:'seal',art:'seal',line:'n_seal'},{k:'sotter',art:'sotter',line:'n_sotter'},{k:'peng',art:'penguin',line:'n_peng'},{k:'beaver',art:'beaver',line:'n_beaver'}],
+    wrong:{seal:'s4_n_seal',sotter:'s4_n_sotter',beaver:'s4_n_beaver'},
+    onHint:async()=>{ lines.classList.add('reveal'); await sayW('s4_n_hint'); await sayW('s4_new'); },
+    okLine:'s4_n_ans'});
+  lines.classList.add('reveal');
+  setAsk('s4_n_intro');
+  await speakStep(work,'s4_n_why','penguin','s4-new-why','마지막 도전 · 어떤 말을 듣고 알았나');
+}
+
 async function runS4(S){
   const stage=$('#stage'); $('#strip').remove();
   const P=[{line:'s4_p1',art:'p_s2'},{line:'s4_p2',art:'p_s3'},{line:'s4_p3',art:'p_news'}];
   stage.innerHTML = askBar('s4_intro') + `<div id="work"></div>`;
   const work=$('#work');
   await sayW('s4_intro');
-  for(let i=0;i<P.length;i++){
-    const p=P[i]; qStart(`s4-p${i+1}`, `말로 정리하기 · 질문 ${i+1}`);
-    work.innerHTML = `<div class="speak"><span class="sa">${art(p.art)}</span><div><div class="sq"><button class="say" data-say="${p.line}" aria-label="질문 다시 읽어 주기">${sayIcon}</button><span class="sqt">${textOf(p.line)}</span></div>
-      <details class="ex"><summary>보호자용 예시 답 보기</summary><p>${EX[p.line]}</p><p class="exn">비슷한 뜻이면 맞아요. 아이가 막히면 그림이나 앞 정거장 카드를 함께 보며 다시 물어봐 주세요.</p></details>
-      <div class="tbtns"><button class="tbtn" data-v="self">🗣 스스로 말했어요</button><button class="tbtn help" data-v="help">🤝 도움 받아 말했어요</button><button class="tbtn help" data-v="later">⏸ 아직 어려워요</button></div>
-      <div class="tnote">아이가 말한 다음 보호자님이 눌러 주세요 · 기록에 남아요</div></div></div>`;
-    await sayW(p.line);
-    const el=await waitAny(work,'.tbtn'); const v=el.dataset.v;
-    qTry(v==='self'); if(Q) Q.note={self:'스스로',help:'도움 받아',later:'아직 어려움'}[v];
-    if(v==='later') pick(); else ding();
-    qEnd();
-  }
+  for(let i=0;i<P.length;i++) await speakStep(work,P[i].line,P[i].art,`s4-p${i+1}`,`말로 정리하기 · 질문 ${i+1}`);
+  await newPassageStep(work);
   await stampDone(S);
 }
 
