@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FFFBF2; --card:#FFFFFF; --ink:#26384A; --sub:#6A7B8C; --line:#E7DCC4;
+  --paper:#FFFBF2; --card:#FFFFFF; --ink:#26384A; --sub:#55677A; --line:#E7DCC4;
   --navy:#2F4B6E; --teal:#2F8F9D; --teal-soft:#DFF1F3; --coral:#E8782E; --coral-soft:#FDEADB;
   --lemon:#F2B100; --lemon-soft:#FFF5CF; --mint:#2FA06E; --mint-soft:#DEF3E7; --pink:#E86FA0; --pink-soft:#FCE6EF;
   --grape:#8A6BC6; --display:'Jua',sans-serif; --body:'Gowun Dodum',sans-serif;
@@ -33,14 +33,14 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .mapbtn{width:46px;height:46px;border-radius:14px;background:var(--teal-soft);display:grid;place-items:center}
 .mapbtn svg{width:30px}
 
-#app{max-width:1100px;margin:0 auto;padding:14px 16px 140px}
+#app{max-width:1100px;margin:0 auto;padding:14px 16px max(140px,calc(var(--readh,0px) + 40px))}
 
 /* 첫 화면 */
 .home{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:1vh;gap:12px}
 .home .big-logo{width:110px}
 .home h2{font-family:var(--display);font-weight:400;font-size:44px;margin:0;color:var(--navy)}
 .home .sub{font-family:var(--display);font-size:24px;color:var(--teal)}
-.startbtn{font-family:var(--display);font-size:34px;background:var(--coral);color:#fff;border-radius:999px;padding:18px 56px;box-shadow:0 6px 0 #B9581B;margin-top:10px}
+.startbtn{font-family:var(--display);font-size:34px;background:#D9661F;color:#fff;border-radius:999px;padding:18px 56px;box-shadow:0 6px 0 #B9581B;margin-top:10px}
 .startbtn:active{transform:translateY(4px);box-shadow:0 2px 0 #B9581B}
 .home .note{font-size:13px;color:var(--sub);margin-top:18px;line-height:1.6}
 .guide{max-width:640px;text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 18px;font-size:16px;line-height:1.65}
@@ -98,7 +98,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .ok{width:84px;height:84px;border-radius:50%;background:var(--mint);color:#fff;font-size:44px;display:grid;place-items:center;box-shadow:0 6px 0 #1E7A52;transition:opacity .2s}
 .ok:active{transform:translateY(4px);box-shadow:0 2px 0 #1E7A52}
 .ok:disabled{background:#C7D3CC;box-shadow:0 6px 0 #A9B6AE;opacity:.7}
-.go{font-family:var(--display);font-size:24px;background:var(--coral);color:#fff;border-radius:999px;padding:12px 34px;box-shadow:0 5px 0 #B9581B}
+.go{font-family:var(--display);font-size:24px;background:#D9661F;color:#fff;border-radius:999px;padding:12px 34px;box-shadow:0 5px 0 #B9581B}
 .go:disabled{background:#D8CCB8;box-shadow:0 5px 0 #BDAF97}
 .ghost{font-family:var(--display);font-size:20px;background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 24px}
 .shake{animation:shake .45s}
@@ -123,7 +123,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 .clue .cn{width:44px;height:44px;flex:none;border-radius:50%;background:#fff;border:3px solid #E9A9B8;font-family:var(--display);font-size:24px;color:#C2456A;display:grid;place-items:center}
 .clue .ct{font-size:15px;color:#6A3A48}
 .clue .cs{margin-left:auto;width:26px;opacity:.6}
-.clue.locked{opacity:.35;filter:blur(1.5px);pointer-events:none}
+.clue.locked,.clue:disabled{opacity:.35;filter:blur(1.5px);pointer-events:none}
 .clue.cur{box-shadow:0 0 0 4px var(--lemon)}
 .clue.playing .cn{background:var(--lemon-soft)}
 .shadows{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;background:#FFF6D8;border:4px solid #E9D9A6;border-radius:18px;padding:16px 10px}
@@ -210,14 +210,17 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 
 /* 4정거장 */
 .speak{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px}
-.speak .sa{width:100%}
+.speak .sa{width:100%;max-width:240px;margin:0 auto}
 .speak .sa svg{border-radius:14px;overflow:hidden}
 .speak .sq{display:flex;align-items:center;gap:12px}
 .speak .sqt{font-size:15px;color:var(--sub);line-height:1.5}
 .tbtns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
 .tbtn{font-family:var(--display);font-size:18px;border-radius:14px;padding:12px 18px;background:var(--mint);color:#fff;box-shadow:0 4px 0 #1E7A52}
 .tbtn.help{background:#fff;color:var(--navy);border:2px solid var(--line);box-shadow:0 4px 0 #E2D7BF}
-.tnote{font-size:12px;color:var(--sub);margin-top:8px}
+.tnote{font-size:13px;color:var(--sub);margin-top:8px}
+.ex{margin-top:12px;background:#F6F1E4;border-radius:12px;padding:8px 12px;font-size:14px;line-height:1.6}
+.ex summary{cursor:pointer;color:var(--navy);min-height:32px;display:flex;align-items:center}
+.ex p{margin:6px 0}.ex .exn{color:var(--sub);font-size:13px}
 
 /* 알림 카드·축하 */
 #read{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);z-index:60;width:min(760px,calc(100% - 24px));background:#26384A;color:#fff;border-radius:20px;padding:14px 16px;display:flex;gap:14px;align-items:center;transition:transform .28s cubic-bezier(.2,.8,.2,1);will-change:transform;box-shadow:0 10px 30px rgba(0,0,0,.25)}
@@ -227,7 +230,8 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 #read .rtext{font-size:22px;line-height:1.55}
 #read .rtext.swap{animation:rswap .22s ease-out}
 @keyframes rswap{from{opacity:0}to{opacity:1}}
-#read button{font-family:var(--display);font-size:18px;background:var(--lemon);color:#26384A;border-radius:14px;padding:12px 16px;white-space:nowrap}
+#read button{font-family:var(--display);font-size:18px;background:var(--lemon);color:#26384A;border-radius:14px;padding:12px 16px;white-space:nowrap;min-height:48px}
+#read{max-height:calc(100vh - 80px);max-height:calc(100dvh - 80px);overflow:auto;padding-bottom:max(14px,env(safe-area-inset-bottom))}
 #pop{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:50}
 #pop span{font-size:150px;opacity:0}
 #pop span.go{animation:popin .9s ease-out}
@@ -246,15 +250,18 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
 #tp{position:fixed;inset:0;z-index:80;background:var(--paper);display:flex;flex-direction:column;-webkit-user-select:text;user-select:text}
 #tp .th{display:flex;align-items:center;gap:8px;padding:10px 16px;border-bottom:2px solid var(--line);background:#fff;flex-wrap:wrap}
 #tp .th b{font-family:var(--display);font-size:22px;font-weight:400;margin-right:10px}
-#tp .tab{font-size:15px;padding:8px 14px;border-radius:10px;background:#F1ECE0}
+#tp .tab{font-size:15px;padding:8px 14px;min-height:44px;border-radius:10px;background:#F1ECE0}
 #tp .tab.on{background:var(--navy);color:#fff}
-#tp .close{margin-left:auto;font-size:15px;padding:8px 14px;border-radius:10px;background:var(--coral);color:#fff}
+#tp .close{margin-left:auto;font-size:15px;padding:8px 14px;min-height:44px;border-radius:10px;background:#C85F1C;color:#fff}
 #tp .tb{flex:1;overflow:auto;padding:16px;max-width:1000px;width:100%;margin:0 auto}
 #tp h3{font-family:var(--display);font-weight:400;color:var(--navy);margin:18px 0 8px}
 #tp p.help{font-size:14px;color:var(--sub);line-height:1.6;margin:6px 0}
 .recbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.sbtn{font-size:14px;padding:8px 12px;border-radius:10px;background:#fff;border:2px solid var(--line)}
-.sbtn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.sbtn{font-size:14px;padding:8px 12px;min-height:44px;border-radius:10px;background:#fff;border:2px solid var(--line)}
+.warn{background:#FDEADB;border:2px solid var(--coral);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.6}
+.copyta{width:100%;min-height:180px;font-size:13px;font-family:ui-monospace,monospace;border:2px solid var(--line);border-radius:10px;padding:8px;-webkit-user-select:text;user-select:text}
+.tscroll{overflow-x:auto}
+.sbtn.pri{background:#237481;border-color:#237481;color:#fff}
 .logt{width:100%;border-collapse:collapse;background:#fff;font-size:14px}
 .logt th,.logt td{border:1px solid var(--line);padding:6px 8px;text-align:left}
 .logt th{background:#F6F1E4}
@@ -271,6 +278,20 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
   .friends{grid-template-columns:1fr}
   .nums{grid-template-columns:repeat(3,1fr)}
 }
+@media (max-width:600px){
+  .oxrow{grid-template-columns:52px 1fr;padding:10px}
+  .oxrow .face{width:52px}
+  .oxbtns{grid-column:1 / -1;justify-content:center}
+  .bubble{min-width:0}
+  #read{flex-direction:column;align-items:stretch;gap:10px;padding:12px 14px}
+  #read .rtext{font-size:19px}
+  #read button{align-self:flex-end}
+  .top h1{font-size:18px}
+  .stamps span{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
 </style>
 
 </head>
@@ -282,7 +303,7 @@ svg.art{display:block;width:100%;height:auto;overflow:visible}
   <button class="mapbtn" id="mapbtn" aria-label="지도"></button>
 </header>
 <main id="app"></main>
-<div id="read"><div class="rt"><div class="rtag">🗣 보호자님, 이 글을 소리 내어 읽어 주세요</div><div class="rtext"></div></div><button id="readdone">읽어 줬어요 ▶</button></div>
+<div id="read" role="status" aria-live="polite"><div class="rt"><div class="rtag">🗣 보호자님, 이 글을 소리 내어 읽어 주세요</div><div class="rtext"></div></div><button id="readdone">읽어 줬어요 ▶</button></div>
 <div id="pop"><span></span></div>
 
 <script>
@@ -306,10 +327,13 @@ const L = {
   s1_c3:'세 번째 단서. 온몸이 부드러운 털로 덮여 있어요.',
   s1_c4:'네 번째 단서. 배 위에 돌을 올려놓고 조개를 깨 먹어요.',
   s1_c1_ok:'맞아요. 모두 헤엄을 잘 쳐서 하나도 지우지 않아도 돼요.',
+  s1_c1_hint:'다섯 동물이 모두 헤엄을 잘 치나요? 지울 그림자가 없으면 초록색 확인 버튼을 눌러요.',
+  s1_c2_ok:'맞아요. 비버는 강이나 호수에 살아요. 수달은 주로 강에 살지만 바닷가에 사는 수달도 있어서, 지워도 되고 남겨 둬도 돼요.',
   s1_keep:'이 그림자는 단서와 맞아요. 단서를 다시 들어 볼까요?',
   s1_notyet:'아직 단서와 맞지 않는 그림자가 남아 있어요.',
   s1_answer:'바로 해달이에요! 네 개의 단서가 모두 해달을 설명하고 있었어요.',
-  s1_lesson:'다른 사람이 잘 알 수 있게 쉽고 분명하게 알려 주는 글을 설명하는 글이라고 해요. 설명하는 글에는 소개하려는 대상이 꼭 있어요. 대상은 동물일 수도 있고, 물건일 수도 있어요. 설명하는 글을 들을 때 대상이 무엇인지 생각하면 내용을 더 잘 알 수 있어요.',
+  s1_lesson1:'다른 사람이 잘 알 수 있게 쉽고 분명하게 알려 주는 글을 설명하는 글이라고 해요. 설명하는 글에는 소개하려는 대상이 꼭 있어요.',
+  s1_lesson2:'대상은 동물일 수도 있고, 물건일 수도 있어요. 설명하는 글을 들을 때 대상이 무엇인지 생각하면 내용을 더 잘 알 수 있어요.',
 
   s2_title:'두 번째 정거장, 물에 사는 털북숭이',
   s2_intro:'이제 짧은 글을 들려줄게요. 그림 카드를 보면서 잘 들어 보세요. 카드를 누르면 그 문장을 다시 들을 수 있어요.',
@@ -318,9 +342,9 @@ const L = {
   a3:'해달은 바다에서 등을 대고 누워 둥둥 떠 있어요.',
   a4:'해달은 배 위에 돌을 올려놓고, 그 돌에 조개를 두드려 깨서 먹어요.',
   a5:'잠을 잘 때 해달은 친구와 손을 잡거나 바닷말을 몸에 감아서 떠내려가지 않아요.',
-  s2_tally:'이제 문장을 하나씩 다시 들려줄게요. 그 문장에 나온 동물을 모두 누르세요. 나온 동물이 없으면 빈 상자를 누르세요. 다 골랐으면 확인 버튼을 누르세요.',
+  s2_tally:'이제 문장을 하나씩 다시 들려줄게요. 그 문장에서 이름을 말한 동물을 모두 누르세요. 이름이 나온 동물이 없으면 빈 상자를 누르세요. 다 골랐으면 확인 버튼을 누르세요.',
   s2_trap:'잘 들어 보세요. 이 문장에는 털이 있는 동물이라고만 했지, 동물 이름은 하나도 나오지 않아요.',
-  s2_tally_again:'다시 들어 볼까요? 이 문장에 나온 동물만 골라요.',
+  s2_tally_again:'다시 들어 볼까요? 이 문장에서 이름을 말한 동물만 골라요.',
   s2_show:'반짝이는 그림을 보세요. 이 문장에 나온 거예요.',
   s2_tally_end:'동물 딱지가 다 쌓였어요! 이제 세어 볼까요?',
   s2_cnt_seal:'물개는 몇 번 나왔나요? 딱지를 세어 보세요.',
@@ -329,7 +353,7 @@ const L = {
   s2_cnt_again:'딱지를 손가락으로 하나씩 짚으면서 세어 볼까요?',
   s2_q2:'두 친구의 말을 듣고, 이 글이 설명하는 대상을 골라 보세요.',
   s2_f1:'설명하는 대상을 찾을 때는 글에서 자주 나오는 낱말을 찾는 게 도움이 돼.',
-  s2_f2:'아! 이 글에 자주 나오는 낱말이 설명하는 대상이겠구나. 그럼 이 글의 대상은 뭘까?',
+  s2_f2:'아! 글에 자주 나오는 낱말이 설명하는 대상일 때가 많구나. 그럼 이 글의 대상은 뭘까?',
   s2_q2_wrong:'가장 높이 쌓인 딱지를 보세요. 어떤 동물이 가장 많이 나왔나요?',
   s2_ans:'맞아요! 해달이 네 번이나 나왔지요. 이 글은 해달을 설명하는 글이에요.',
   n_seal:'물개', n_otter:'수달', n_sotter:'해달', n_beaver:'비버', n_peng:'펭귄', n_none:'나온 동물이 없어요',
@@ -340,9 +364,9 @@ const L = {
   b2:'그 대신 해달의 털이 몸을 따뜻하게 지켜 줘요.',
   b3:'해달의 털은 아주 촘촘해서, 털 사이사이에 공기가 갇혀요.',
   b4:'해달의 털 사이에 갇힌 공기가 이불처럼 차가운 물을 막아 줘요.',
-  b5:'그런데 해달의 털에 기름이 묻으면 공기를 가두지 못해서 몸이 차가워져요.',
+  b5:'그런데 바다에 쏟아진 기름이 해달의 털에 묻으면, 털이 공기를 가두지 못해서 몸이 차가워져요.',
   b6:'그래서 해달은 틈날 때마다 앞발로 털을 꼼꼼하게 손질해요.',
-  s3_q3:'해달을 따뜻하게 지켜 주는 것은 무엇일까요? 그림을 누르면 이름이 들려요. 맞는 것 두 개를 골라 해달에게 넣어 주세요.',
+  s3_q3:'글에서 해달을 따뜻하게 지켜 준다고 한 것은 무엇일까요? 그림을 누르면 이름이 들려요. 맞는 것 두 개를 골라 해달에게 넣어 주세요.',
   n_fur:'촘촘한 털', n_air:'털 사이에 갇힌 공기', n_fat:'두꺼운 지방', n_sun:'따뜻한 햇볕',
   s3_fat:'글에서는 해달에게 두꺼운 지방이 없다고 했어요. 반짝이는 카드를 다시 들어 봐요.',
   s3_sun:'햇볕 이야기는 글에 한 번도 나오지 않았어요.',
@@ -358,6 +382,7 @@ const L = {
   s3_q5:'이 글은 우리에게 무엇에 대해 설명하고 있나요? 그림을 골라 보세요.',
   n_sfur:'해달의 털', n_sealfur:'물개의 털', n_hair:'털',
   s3_q5_sotter:'해달 이야기인 건 맞아요. 그런데 이 글은 해달의 무엇을 설명했나요? 글에서 계속 나온 말을 떠올려 봐요.',
+  s3_q5_fur:'털 이야기인 건 맞아요. 그런데 누구의 털이었나요? 글에서 계속 나온 말을 떠올려 봐요.',
   s3_q5_wrong:'글에서 가장 많이 나온 말이 무엇이었는지 생각해 봐요.',
   s3_ans:'맞아요! 해달의 털이라는 말이 네 번이나 나왔어요. 이 글은 해달의 털에 대해 설명하는 글이에요.',
   s3_tiles:'해달 글자 딱지를 순서대로 놓아 볼까요? 딱지를 누르면 소리가 나요.',
@@ -368,14 +393,24 @@ const L = {
   s4_intro:'탐정 수첩을 정리할 시간이에요. 그림을 보면서 말로 설명해 보세요.',
   s4_p1:'두 번째 정거장 글은 무엇을 설명하는 글이었나요? 그것을 어떻게 알았나요?',
   s4_p2:'세 번째 정거장 글은 무엇을 설명하는 글이었나요? 해달을 따뜻하게 지켜 주는 것은 무엇이었나요?',
-  s4_p3:'진짜 뉴스 이야기예요. 알래스카 바다에서 엄마와 떨어진 아기 해달 네 마리가 구조됐어요. 아기 해달들은 엄마에게 먹이 잡는 법과 털 손질하는 법을 배우지 못해서 바다로 돌아가지 못하고, 일본의 한 수족관에서 살게 됐대요. 털 손질을 못 하면 왜 바다에서 살기 어려울까요?',
-  s4_end:'탐정 도장 네 개를 모두 모았어요! 이제 설명하는 글을 들으면 대상을 찾을 수 있어요.',
+  s4_p3a:'진짜 뉴스 이야기예요. 알래스카 바다에서 엄마와 떨어진 아기 해달 네 마리가 구조됐어요. 아기 해달들은 바다로 돌아가지 못하고, 일본의 한 수족관에서 살게 됐대요.',
+  s4_p3b:'아기 해달은 엄마에게서 먹이 잡는 법과 털 손질하는 법을 배워요. 앞에서 들은 털 이야기를 떠올려 보세요. 털 손질을 못 하면 왜 바다에서 살기 어려울까요?',
+  s4_end:'탐정 도장 네 개를 모두 모았어요! 다음에 설명하는 글을 들을 때도 무엇을 설명하는지 귀 기울여 찾아봐요.',
 };
 /*END LINES*/
 
 const GAME_KEY = 'ear-detective-haedal';
 const GAME_TITLE = '설명하는 대상 찾기 · 해달';
 const AUTO = new Set(['good1','good2','good3']);   // 짧은 칭찬은 잠깐 보였다가 저절로 넘어간다
+// 긴 말은 짧은 카드 여러 장으로 나눠 읽는다
+const SEQ = {s1_lesson:['s1_lesson1','s1_lesson2'], s4_p3:['s4_p3a','s4_p3b']};
+const textOf = id=>SEQ[id] ? SEQ[id].map(x=>L[x]).join(' ') : (L[id]||id);
+// 4정거장 보호자용 예시 답
+const EX = {
+  s4_p1:'해달이에요. 글에 해달이라는 말이 가장 많이(네 번) 나왔어요.',
+  s4_p2:'해달의 털이에요. 촘촘한 털과 털 사이에 갇힌 공기가 따뜻하게 지켜 줘요.',
+  s4_p3:'털을 손질하지 못하면 털이 엉키거나 더러워져서 공기를 가두지 못해요. 그러면 차가운 바다에서 몸이 차가워져요.',
+};
 
 const STATIONS = [
   {id:'s1', no:1, name:'이것은 무엇일까요?', title:'s1_title', icon:'magnifier', run:runS1},
@@ -505,42 +540,81 @@ ART.logo = `<circle cx="60" cy="60" r="56" fill="#FFF5CF"/>${ctr(60,62,.82,ART.m
 const IMG_BASE = 'img/'; // 소소숲 사이트판은 '/images/literacy/ear-detective-haedal/'
 const IMG_ART = ['sotter','otter','seal','beaver','penguin','fur','air','fat','sun','sfur','sealfur','warm',
   'c_a1','c_a2','c_a3','c_a4','c_a5','c_b1','c_b2','c_b3','c_b4','c_b5','c_b6','p_news'];
+const SVG_ART = {}; IMG_ART.forEach(n=>{ SVG_ART[n]=ART[n]; });   // 그림 파일을 못 받으면 원래 SVG로 돌아간다
 IMG_ART.forEach(n=>{ ART[n]=`<image href="${IMG_BASE}${n}.webp" x="0" y="0" width="120" height="120"/>`; });
-ART.p_s3 = ART.c_b3;
-ART.p_s2 = `${sc(-2,24,.66,ART.sotter)}<g>${[0,1,2,3].map(i=>`<circle cx="102" cy="${102-i*26}" r="12" fill="#FFF5CF" stroke="#E8782E" stroke-width="3"/>${ctr(102,102-i*26,.18,ART.sotter)}`).join('')}</g>`;
-IMG_ART.forEach(n=>{ const im=new Image(); im.src=`${IMG_BASE}${n}.webp`; });
+const mkComposite = ()=>{
+  ART.p_s3 = ART.c_b3;
+  ART.p_s2 = `${sc(-2,24,.66,ART.sotter)}<g>${[0,1,2,3].map(i=>`<circle cx="102" cy="${102-i*26}" r="12" fill="#FFF5CF" stroke="#E8782E" stroke-width="3"/>${ctr(102,102-i*26,.18,ART.sotter)}`).join('')}</g>`;
+};
+mkComposite();
+const imgReady = Promise.all(IMG_ART.map(n=>new Promise(r=>{ const im=new Image();
+  im.onload=()=>r(); im.onerror=()=>{ ART[n]=SVG_ART[n]; mkComposite(); r(); }; im.src=`${IMG_BASE}${n}.webp`; })));
 const art = (name,cls='')=>`<svg class="art ${cls}" viewBox="0 0 120 120" aria-hidden="true">${ART[name]||''}</svg>`;
 
 /* =====================================================================
    3) 저장
    ===================================================================== */
-const st = Object.assign({stamps:{}, log:[], set:{captions:true, tiles:false}}, JSON.parse(localStorage.getItem(GAME_KEY)||'{}'));
-st.set = Object.assign({captions:true, tiles:false}, st.set||{});
-const save = ()=>localStorage.setItem(GAME_KEY, JSON.stringify(st));
+// 저장값이 깨져 있어도 게임은 열린다: 맞는 칸만 골라 읽는다
+const st = {stamps:{}, log:[], set:{captions:true, tiles:false}};
+let saveOK = true;
+try{
+  const raw = JSON.parse(localStorage.getItem(GAME_KEY)||'{}');
+  if(raw && typeof raw==='object'){
+    if(raw.stamps && typeof raw.stamps==='object') STATIONS.forEach(s=>{ if(raw.stamps[s.id]===true) st.stamps[s.id]=true; });
+    if(Array.isArray(raw.log)) st.log = raw.log.filter(r=>r && typeof r==='object' && typeof r.label==='string' && typeof r.at==='string');
+    if(raw.set && typeof raw.set==='object'){
+      if(typeof raw.set.captions==='boolean') st.set.captions=raw.set.captions;
+      if(typeof raw.set.tiles==='boolean') st.set.tiles=raw.set.tiles;
+    }
+  }
+}catch(e){}
+const save = ()=>{ try{ localStorage.setItem(GAME_KEY, JSON.stringify(st)); saveOK=true; }catch(e){ saveOK=false; } };
 
 /* =====================================================================
    4) 말: 녹음 없이 '보호자가 읽어 주세요' 카드로 나온다
    ===================================================================== */
-let cur = null, sayTok = 0, idleWaiters = [];
+// flow=true 인 말은 게임 진행에 꼭 필요한 말이다. 다시 듣기 버튼으로 다른 카드가 끼어들면
+// 그 말은 잠깐 미뤄 두었다가, 끼어든 카드를 읽고 나면 다시 띄운다(건너뛰지 않게).
+let cur = null, held = null, sayTok = 0, idleWaiters = [], shownAt = 0;
 const readEl = document.getElementById('read');
+const readText = readEl.querySelector('.rtext');
+if(window.ResizeObserver) new ResizeObserver(()=>document.documentElement.style.setProperty('--readh', readEl.offsetHeight+'px')).observe(readEl);
 let readHideT=0; const hideRead=()=>{ clearTimeout(readHideT); readHideT=setTimeout(()=>readEl.classList.remove('on'),180); };
 function markPlaying(id,on){ document.querySelectorAll(`[data-say="${id}"],[data-line="${id}"]`).forEach(e=>e.classList.toggle('playing',on)); }
 function releaseIdle(){ const w=idleWaiters; idleWaiters=[]; w.forEach(f=>f()); }
-function say(id){
+function openCard(c){
+  cur=c; markPlaying(c.id,true); clearTimeout(readHideT);
+  readText.textContent = L[c.id]||c.id;
+  if(readEl.classList.contains('on')){ readText.classList.remove('swap'); void readText.offsetWidth; readText.classList.add('swap'); }
+  else readEl.classList.add('on');
+  shownAt = Date.now();
+  if(AUTO.has(c.id)) setTimeout(()=>finishCard(c), 1500);
+}
+function finishCard(c){
+  if(cur!==c) return;
+  cur=null; markPlaying(c.id,false); c.res();
+  if(held){ const h=held; held=null; openCard(h); return; }
+  hideRead(); releaseIdle();
+}
+function say(id, flow=false){
   return new Promise(res=>{
-    if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); }
-    const tok = ++sayTok; cur = {tok,id,res}; markPlaying(id,true);
-    const end = ()=>{ if(cur && cur.tok===tok){ cur=null; markPlaying(id,false); hideRead(); res(); releaseIdle(); } };
-    clearTimeout(readHideT);
-    const rt = readEl.querySelector('.rtext'); rt.textContent = L[id]||id;
-    if(readEl.classList.contains('on')){ rt.classList.remove('swap'); void rt.offsetWidth; rt.classList.add('swap'); }
-    else readEl.classList.add('on');
-    document.getElementById('readdone').onclick = end;
-    if(AUTO.has(id)) setTimeout(end, 1500);
+    if(cur){ const o=cur; cur=null; markPlaying(o.id,false);
+      if(o.flow && !flow && !held) held=o; else o.res(); }
+    openCard({tok:++sayTok,id,res,flow});
   });
 }
+// 카드가 막 바뀐 직후의 손가락 두 번 누르기는 무시한다(다음 카드를 건너뛰지 않게)
+document.getElementById('readdone').onclick = ()=>{ if(cur && Date.now()-shownAt>450) finishCard(cur); };
 function idle(){ return cur ? new Promise(r=>idleWaiters.push(r)) : Promise.resolve(); }
-function hush(){ if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } clearTimeout(readHideT); readEl.classList.remove('on'); releaseIdle(); }
+function hush(){ if(cur){ const o=cur; cur=null; markPlaying(o.id,false); o.res(); } if(held){ held.res(); held=null; }
+  clearTimeout(readHideT); readEl.classList.remove('on'); releaseIdle(); }
+// 긴 말(SEQ) 다시 듣기: 여러 장을 차례로. 다른 카드가 끼어들면 멈춘다.
+let seqTok = 0;
+async function replay(id){
+  const t=++seqTok;
+  if(!SEQ[id]){ say(id); return; }
+  for(const part of SEQ[id]){ await say(part); if(t!==seqTok || cur) return; }
+}
 
 /* 효과음 (짧은 신호음만) */
 let ac=null;
@@ -554,12 +628,16 @@ const pick = ()=>tone([520],'sine',.08,0,.08);
 /* =====================================================================
    5) 진행 도구
    ===================================================================== */
+const SMOOTH = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 const $ = s=>document.querySelector(s);
 const app = $('#app');
 let flowTok = 0; const ABORT = {abort:true};
 const chk = t=>{ if(t!==flowTok) throw ABORT; };
-async function sayW(id){ const t=flowTok; await say(id); await idle(); chk(t); }
-const wait = ms=>new Promise(r=>setTimeout(r,ms));
+async function sayW(id){ const t=flowTok;
+  for(const part of (SEQ[id]||[id])){ await say(part,true); await idle(); chk(t); } }
+// 기다리는 동안 화면이 바뀌면(지도로 가기 등) 이전 정거장 진행을 멈춘다
+const wait = ms=>{ const t=flowTok; return new Promise((r,j)=>setTimeout(()=>t===flowTok?r():j(ABORT),ms)); };
+const sleep = ms=>new Promise(r=>setTimeout(r,ms));
 function waitAny(root,sel){ const t=flowTok; return new Promise(res=>{ const f=e=>{ if(t!==flowTok){ root.removeEventListener('click',f); return; }
   const el=e.target.closest(sel); if(el && root.contains(el) && !el.disabled){ root.removeEventListener('click',f); res(el); } }; root.addEventListener('click',f); }); }
 const shuffle = a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
@@ -569,17 +647,18 @@ function flash(el){ if(!el) return; el.classList.remove('flash'); void el.offset
 function shake(el){ if(!el) return; el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); }
 const card = id=>document.querySelector(`.pcard[data-say="${id}"]`);
 const sayIcon = `<svg viewBox="0 0 120 120">${ART.speaker}</svg>`;
-const askBar = id=>`<div class="ask" id="ask"><button class="say" data-say="${id}" aria-label="다시 읽어 주기">${sayIcon}</button><div class="ask-t">${L[id]}</div></div>`;
+const askBar = id=>`<div class="ask" id="ask"><button class="say" data-say="${id}" aria-label="다시 읽어 주기">${sayIcon}</button><div class="ask-t">${textOf(id)}</div></div>`;
 function setAsk(id){ $('#ask').outerHTML = askBar(id); }
 
 /* 기록 */
 let Q = null;
-function qStart(key,label){ Q = {key,label,t:Date.now(),tries:0,replays:0,first:null}; }
+function qStart(key,label){ Q = {key,label,t:Date.now(),tries:0,replays:0,first:null,hint:false,note:''}; }
 function qTry(ok){ if(!Q) return; Q.tries++; if(Q.first===null) Q.first=ok; }
-function qEnd(){ if(!Q) return; st.log.push({key:Q.key,label:Q.label,first:Q.first,tries:Q.tries,replays:Q.replays,sec:Math.round((Date.now()-Q.t)/1000),at:new Date().toISOString()}); save(); Q=null; }
+const qHint = ()=>{ if(Q) Q.hint=true; };   // 정답을 반짝여 주는 등 도움을 준 문항
+function qEnd(){ if(!Q) return; st.log.push({key:Q.key,label:Q.label,first:Q.first,tries:Q.tries,replays:Q.replays,hint:Q.hint,note:Q.note,sec:Math.round((Date.now()-Q.t)/1000),at:new Date().toISOString()}); save(); Q=null; }
 
 /* 소리 버튼·카드는 어디서든 누르면 다시 읽어 주기 카드가 나온다 */
-document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(!b || b.closest('#tp')) return; if(Q) Q.replays++; say(b.dataset.say); });
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(!b || b.disabled || b.closest('#tp')) return; if(Q) Q.replays++; replay(b.dataset.say); });
 
 /* =====================================================================
    6) 화면
@@ -603,7 +682,9 @@ function home(){
       <li>15~20분쯤 걸려요. 다 끝나면 인증서 화면과 '기록'을 선생님께 보내 주세요.</li></ol></div>
     <button class="startbtn" id="start">시작 ▶</button>
     <div class="note">기록 보기: 왼쪽 위 돋보기를 길게 누르세요.<br>글은 에너지경제 기사(2026년 12월, 알래스카 해달 이야기)와 해달에 대해 알려진 사실을 바탕으로 쉬운 말로 새로 썼어요.<br>소소숲 · 언어재활사 이승윤</div></div>`;
-  $('#start').onclick = async ()=>{ tone([1],'sine',.01,0,.0001); const t=flowTok; await say('hello'); await idle(); if(t===flowTok) showMap(); };
+  $('#start').onclick = async ()=>{ tone([1],'sine',.01,0,.0001); const t=flowTok;
+    await Promise.race([imgReady, sleep(4000)]); if(t!==flowTok) return;
+    await say('hello',true); await idle(); if(t===flowTok) showMap(); };
 }
 
 function showMap(){
@@ -623,7 +704,7 @@ function showMap(){
 async function enter(S){
   newScreen();
   $('#toptitle').textContent = `${S.no}. ${S.name}`;
-  app.innerHTML = `<div class="sthead"><span class="no">${S.no}</span><h2>${S.name}</h2><button class="say" data-say="${S.title}" style="width:42px;height:42px">${sayIcon}</button></div>
+  app.innerHTML = `<div class="sthead"><span class="no">${S.no}</span><h2>${S.name}</h2><button class="say" data-say="${S.title}" aria-label="제목 다시 읽어 주기">${sayIcon}</button></div>
     <div class="strip" id="strip"></div><div id="stage"></div>`;
   try{ await S.run(S); }catch(e){ if(e!==ABORT) console.error(e); }
 }
@@ -663,14 +744,14 @@ async function listenPhase(S){
   qStart(S.id+'-listen', `${S.name} · 글 듣기`);
   await sayW(S.intro);
   const playAll = async ()=>{
-    for(const p of S.passage){ const c=card(p.id); c.classList.remove('hidden'); c.scrollIntoView({block:'nearest',behavior:'smooth'}); await wait(250); await sayW(p.id); await wait(250); }
+    for(const p of S.passage){ const c=card(p.id); c.classList.remove('hidden'); c.scrollIntoView({block:'nearest',behavior:SMOOTH}); await wait(250); await sayW(p.id); await wait(250); }
   };
   await playAll();
   $('#go').disabled=false; $('#relisten').disabled=false;
   while(true){
     const b = await waitAny(stage,'#go,#relisten');
     if(b.id==='go') break;
-    $('#go').disabled=true; $('#relisten').disabled=true; await playAll(); $('#go').disabled=false; $('#relisten').disabled=false;
+    if(Q) Q.replays++; $('#go').disabled=true; $('#relisten').disabled=true; await playAll(); $('#go').disabled=false; $('#relisten').disabled=false;
   }
   qEnd();
   strip.classList.add('compact');
@@ -683,6 +764,7 @@ async function pickStep(root,cfg){
     <div class="okrow"><button class="ok" id="ok" disabled>✔</button></div>`;
   qStart(cfg.key,cfg.label);
   await sayW(cfg.ask);
+  for(const x of cfg.pre||[]) await sayW(x);
   let sel=null, wrongN=0;
   while(true){
     const el = await waitAny(root,'.tile,#ok');
@@ -694,7 +776,7 @@ async function pickStep(root,cfg){
     if(ok){ tileEl.classList.add('right'); ding(); pop('⭕'); $('#ok').disabled=true; await sayW(cfg.okLine||good()); break; }
     bonk(); shake(tileEl); wrongN++;
     await sayW((cfg.wrong&&cfg.wrong[sel])||cfg.defWrong||'retry');
-    if(wrongN>=2 && cfg.onHint) await cfg.onHint();
+    if(wrongN>=2 && cfg.onHint){ qHint(); await cfg.onHint(); }
   }
   qEnd();
 }
@@ -702,7 +784,7 @@ async function pickStep(root,cfg){
 async function finishStation(S){
   const stage=$('#stage');
   stage.insertAdjacentHTML('beforeend',`<div class="okrow"><button class="go" id="next">도장 받기 🏅</button></div>`);
-  $('#next').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#next').scrollIntoView({behavior:SMOOTH,block:'nearest'});
   await waitAny(stage,'#next');
   await stampDone(S);
 }
@@ -713,34 +795,41 @@ async function finishStation(S){
 async function runS1(S){
   const stage=$('#stage'); $('#strip').remove();
   const items=['otter','seal','sotter','beaver','penguin'];
-  const clues=[{line:'s1_c1',erase:[]},{line:'s1_c2',erase:['otter','beaver']},{line:'s1_c3',erase:['penguin']},{line:'s1_c4',erase:['seal']}];
+  // may: 지워도 되고 남겨도 되는 그림자(수달은 바닷가에 사는 무리도 있다). 남았으면 4번 단서에서 지운다.
+  const clues=[{line:'s1_c1',erase:[],ok:'s1_c1_ok'},{line:'s1_c2',erase:['beaver'],may:['otter'],ok:'s1_c2_ok'},{line:'s1_c3',erase:['penguin']},{line:'s1_c4',erase:['seal','otter']}];
   stage.innerHTML = askBar('s1_intro') + `<div class="s1">
-    <div class="board">${clues.map((c,i)=>`<button class="clue locked" data-say="${c.line}"><span class="cn">${i+1}</span><span class="ct">${L[c.line].replace(/^.*?\. /,'')}</span><svg class="cs" viewBox="0 0 120 120">${ART.spk_g}</svg></button>`).join('')}</div>
-    <div><div class="shadows">${items.map(k=>`<button class="shadow" data-k="${k}">${art(k,'sil')}</button>`).join('')}</div>
+    <div class="board">${clues.map((c,i)=>`<button class="clue locked" data-say="${c.line}" disabled><span class="cn">${i+1}</span><span class="ct">${L[c.line].replace(/^.*?\. /,'')}</span><svg class="cs" viewBox="0 0 120 120">${ART.spk_g}</svg></button>`).join('')}</div>
+    <div><div class="shadows">${items.map((k,i)=>`<button class="shadow" data-k="${k}" aria-label="그림자 ${i+1}">${art(k,'sil')}</button>`).join('')}</div>
     <div class="okrow"><button class="ok" id="ok" disabled>✔</button></div></div></div><div id="lesson"></div>`;
   await sayW('s1_intro');
   const gone=new Set();
   const clueEls=[...stage.querySelectorAll('.clue')];
   for(let i=0;i<clues.length;i++){
     const c=clues[i]; qStart(`s1-c${i+1}`, `이것은 무엇일까요 · 단서 ${i+1}`);
-    clueEls.forEach((e,j)=>{ e.classList.toggle('locked',j>i); e.classList.toggle('cur',j===i); });
+    clueEls.forEach((e,j)=>{ e.classList.toggle('locked',j>i); e.disabled=j>i; e.classList.toggle('cur',j===i); });
     $('#ok').disabled=true;
     await sayW(c.line);
     $('#ok').disabled=false;
     let wrongN=0;
+    const hintS1=()=>{ qHint(); const left=c.erase.filter(k=>!gone.has(k));
+      if(!left.length){ flash($('#ok')); return; }
+      left.forEach(k=>{ const s=stage.querySelector(`.shadow[data-k="${k}"]`); s.classList.remove('hint'); void s.offsetWidth; s.classList.add('hint'); }); };
     while(true){
       const el = await waitAny(stage,'.shadow,#ok');
       if(el.classList.contains('shadow')){
         const k=el.dataset.k; if(gone.has(k)) continue;
-        if(c.erase.includes(k)){ gone.add(k); el.classList.add('gone'); pick(); continue; }
-        qTry(false); bonk(); shake(el); await sayW('s1_keep'); await sayW(c.line); continue;
+        if(c.erase.includes(k) || (c.may||[]).includes(k)){ gone.add(k); el.classList.add('gone'); pick(); continue; }
+        qTry(false); bonk(); shake(el); wrongN++;
+        if(i===0 && wrongN>=2){ await sayW('s1_c1_hint'); hintS1(); }
+        else { await sayW('s1_keep'); await sayW(c.line); if(wrongN>=3) hintS1(); }
+        continue;
       }
       const left=c.erase.filter(k=>!gone.has(k));
       if(left.length){ qTry(false); bonk(); wrongN++; await sayW('s1_notyet');
-        if(wrongN>=2) left.forEach(k=>{ const s=stage.querySelector(`.shadow[data-k="${k}"]`); s.classList.remove('hint'); void s.offsetWidth; s.classList.add('hint'); });
+        if(wrongN>=2) hintS1();
         continue; }
       qTry(true); ding(); $('#ok').disabled=true;
-      await sayW(i===0?'s1_c1_ok':good()); break;
+      await sayW(c.ok||good()); break;
     }
     qEnd();
   }
@@ -749,9 +838,9 @@ async function runS1(S){
   await wait(600); await sayW('s1_answer');
   $('#lesson').innerHTML = `<div class="lesson"><div class="lw">${art('speech')}</div><div class="arrow">→</div><div style="text-align:center"><div class="lw">${art('sotter')}</div><span class="tag">대상</span></div>
     <button class="say" data-say="s1_lesson">${sayIcon}</button></div><div class="okrow"><button class="go" id="next" disabled>도장 받기 🏅</button></div>`;
-  $('#lesson').scrollIntoView({behavior:'smooth',block:'nearest'});
+  $('#lesson').scrollIntoView({behavior:SMOOTH,block:'nearest'});
   await sayW('s1_lesson'); $('#next').disabled=false;
-  await waitAny(stage.parentElement,'#next');
+  await waitAny(app,'#next');
   await stampDone(S);
 }
 
@@ -789,7 +878,7 @@ async function runS2(S){
       bonk(); shake(work.querySelector('.opts')); wrongN++;
       if(p.id==='a1' && !sel.has('none')) await sayW('s2_trap');
       else await sayW('s2_tally_again');
-      if(wrongN>=2){ want.forEach(k=>{ const t=work.querySelector(`.opts .tile[data-k="${k}"]`); t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint'); }); await sayW('s2_show'); }
+      if(wrongN>=2){ qHint(); want.forEach(k=>{ const t=work.querySelector(`.opts .tile[data-k="${k}"]`); t.classList.remove('hint'); void t.offsetWidth; t.classList.add('hint'); }); await sayW('s2_show'); }
       else await sayW(p.id);
     }
     qEnd();
@@ -813,6 +902,7 @@ async function runS2(S){
       bonk(); shake(el); wrongN++;
       await sayW('s2_cnt_again');
       const chips=[...document.querySelectorAll(`#tally .col[data-k="${a.k}"] .chip`)];
+      if(wrongN>=2) qHint();
       for(let j=0;j<chips.length;j++){ chips[j].classList.add('lit'); if(wrongN>=2 && !chips[j].querySelector('.cnum')) chips[j].innerHTML+=`<span class="cnum">${j+1}</span>`; tone([600+j*90],'sine',.1,0,.08); await wait(500); }
       chips.forEach(c=>c.classList.remove('lit'));
     }
@@ -824,7 +914,7 @@ async function runS2(S){
     top:`<div class="friends"><div class="friend"><span class="face">${art('f_glasses')}</span><div class="bubble"><button class="say" data-say="s2_f1">${sayIcon}</button><span class="bt">${L.s2_f1}</span></div></div>
          <div class="friend"><div class="bubble"><button class="say" data-say="s2_f2">${sayIcon}</button><span class="bt">${L.s2_f2}</span></div><span class="face">${art('f_cap')}</span></div></div>`,
     choices:[{k:'seal',art:'seal',line:'n_seal'},{k:'otter',art:'otter',line:'n_otter'},{k:'sotter',art:'sotter',line:'n_sotter'},{k:'beaver',art:'beaver',line:'n_beaver'},{k:'peng',art:'penguin',line:'n_peng'}],
-    defWrong:'s2_q2_wrong', onHint:async()=>{ $('#tally .col[data-k="sotter"]').classList.add('top1'); },
+    pre:['s2_f1','s2_f2'], defWrong:'s2_q2_wrong', onHint:async()=>{ $('#tally .col[data-k="sotter"]').classList.add('top1'); },
     okLine:'s2_ans'});
   $('#tally .col[data-k="sotter"]').classList.add('top1'); strip.classList.add('reveal');
   await finishStation(S);
@@ -878,15 +968,15 @@ async function runS3(S){
   await sayW('s3_q4');
   for(const o of OX){
     const row=work.querySelector(`.oxrow[data-k="${o.k}"]`);
-    row.scrollIntoView({behavior:'smooth',block:'nearest'}); row.style.boxShadow='0 0 0 4px var(--lemon)';
+    row.scrollIntoView({behavior:SMOOTH,block:'nearest'}); row.style.boxShadow='0 0 0 4px var(--lemon)';
     qStart(`s3-${o.k}`, `해달의 털 글 · ○✕ ${o.k.slice(1)}번`);
     await sayW(o.k);
     let wrongN=0;
     while(true){
       const el=await waitAny(row,'.oxb'); const ok=el.dataset.v===o.ans; qTry(ok);
-      if(ok){ el.classList.add('right'); ding(); pop(o.ans==='O'?'⭕':'❌'); row.classList.add('done'); await sayW(good()); await sayW(o.k+'_fb'); break; }
+      if(ok){ el.classList.add('right'); ding(); pop('🌟'); row.classList.add('done'); await sayW(good()); await sayW(o.k+'_fb'); break; }
       bonk(); shake(el); wrongN++;
-      if(wrongN>=2){ await sayW(o.k+'_fb'); const r=row.querySelector(`.oxb[data-v="${o.ans}"]`); r.classList.remove('hint'); void r.offsetWidth; r.classList.add('hint'); }
+      if(wrongN>=2){ qHint(); await sayW(o.k+'_fb'); const r=row.querySelector(`.oxb[data-v="${o.ans}"]`); r.classList.remove('hint'); void r.offsetWidth; r.classList.add('hint'); }
       else { await sayW('ox_again'); if(o.hint){ flash(card(o.hint)); await sayW(o.hint); } }
     }
     row.style.boxShadow=''; qEnd();
@@ -894,7 +984,7 @@ async function runS3(S){
   // 무엇에 대해 설명하나
   await pickStep(work,{key:'s3-q5',label:'해달의 털 글 · 설명하는 대상',ask:'s3_q5',answer:'sfur',
     choices:[{k:'sotter',art:'sotter',line:'n_sotter'},{k:'fur',art:'fur',line:'n_hair'},{k:'sfur',art:'sfur',line:'n_sfur'},{k:'sealfur',art:'sealfur',line:'n_sealfur'}],
-    wrong:{sotter:'s3_q5_sotter'}, defWrong:'s3_q5_wrong', onHint:async()=>{ strip.classList.add('reveal'); }, okLine:'s3_ans'});
+    wrong:{sotter:'s3_q5_sotter', fur:'s3_q5_fur'}, defWrong:'s3_q5_wrong', onHint:async()=>{ strip.classList.add('reveal'); }, okLine:'s3_ans'});
   strip.classList.add('reveal');
   if(st.set.tiles) await tilesStep(work);
   await finishStation(S);
@@ -932,11 +1022,15 @@ async function runS4(S){
   await sayW('s4_intro');
   for(let i=0;i<P.length;i++){
     const p=P[i]; qStart(`s4-p${i+1}`, `말로 정리하기 · 질문 ${i+1}`);
-    work.innerHTML = `<div class="speak"><span class="sa">${art(p.art)}</span><div><div class="sq"><button class="say" data-say="${p.line}">${sayIcon}</button><span class="sqt">${L[p.line]}</span></div>
-      <div class="tbtns"><button class="tbtn" data-v="self">🗣 스스로 말했어요</button><button class="tbtn help" data-v="help">🤝 도움 받아 말했어요</button></div>
+    work.innerHTML = `<div class="speak"><span class="sa">${art(p.art)}</span><div><div class="sq"><button class="say" data-say="${p.line}" aria-label="질문 다시 읽어 주기">${sayIcon}</button><span class="sqt">${textOf(p.line)}</span></div>
+      <details class="ex"><summary>보호자용 예시 답 보기</summary><p>${EX[p.line]}</p><p class="exn">비슷한 뜻이면 맞아요. 아이가 막히면 그림이나 앞 정거장 카드를 함께 보며 다시 물어봐 주세요.</p></details>
+      <div class="tbtns"><button class="tbtn" data-v="self">🗣 스스로 말했어요</button><button class="tbtn help" data-v="help">🤝 도움 받아 말했어요</button><button class="tbtn help" data-v="later">⏸ 아직 어려워요</button></div>
       <div class="tnote">아이가 말한 다음 보호자님이 눌러 주세요 · 기록에 남아요</div></div></div>`;
     await sayW(p.line);
-    const el=await waitAny(work,'.tbtn'); qTry(el.dataset.v==='self'); ding(); qEnd();
+    const el=await waitAny(work,'.tbtn'); const v=el.dataset.v;
+    qTry(v==='self'); if(Q) Q.note={self:'스스로',help:'도움 받아',later:'아직 어려움'}[v];
+    if(v==='later') pick(); else ding();
+    qEnd();
   }
   await stampDone(S);
 }
@@ -945,14 +1039,14 @@ async function runS4(S){
    8) 보호자·선생님 화면: 기록 · 설정
    ===================================================================== */
 let tpTab='log';
+// 게임 위에 덮어 여는 화면이라, 닫으면 하던 곳으로 그대로 돌아간다
 function openTeacher(){
-  const wasHome = !!$('.home');
-  newScreen(); app.innerHTML='';
+  if($('#tp')) return;
   const m=document.createElement('div'); m.id='tp';
   m.innerHTML=`<div class="th"><b>보호자·선생님 화면</b><button class="tab" data-t="log">📋 기록</button><button class="tab" data-t="set">⚙ 설정</button><button class="close">닫기</button></div><div class="tb" id="tb"></div>`;
   document.body.appendChild(m);
   m.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{ tpTab=t.dataset.t; paintTP(); });
-  m.querySelector('.close').onclick=()=>{ m.remove(); wasHome?home():showMap(); };
+  m.querySelector('.close').onclick=()=>{ m.remove(); renderTop(); };
   paintTP();
 }
 function paintTP(){
@@ -961,12 +1055,23 @@ function paintTP(){
   if(tpTab==='log'){
     const rows=st.log.slice().reverse();
     const byDay={}; rows.forEach(r=>{ const d=localDay(r.at); (byDay[d]=byDay[d]||[]).push(r); });
-    tb.innerHTML=`<div class="recbar"><button class="sbtn pri" id="copylog">글로 복사</button><button class="sbtn" id="clrlog">기록 지우기</button></div>
-      <p class="help">'글로 복사'를 누른 뒤 문자나 카톡에 붙여 넣어 선생님께 보내 주세요.<br>첫 시도: 처음 답했을 때 맞았는지(○/✕). 다시 듣기: 스피커 버튼·카드를 눌러 다시 읽어 준 횟수. '말로 정리하기'는 ○=스스로, ✕=도움 받아.</p>
-      ${Object.keys(byDay).length?Object.entries(byDay).map(([d,rs])=>`<h3>${d}</h3><table class="logt"><tr><th>시각</th><th>문항</th><th>첫 시도</th><th>시도</th><th>다시 듣기</th><th>걸린 시간</th></tr>
-      ${rs.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toTimeString().slice(0,5)}</td><td>${r.label}</td><td>${r.first===null?'—':r.first?'○':'✕'}</td><td>${r.tries}</td><td>${r.replays}</td><td>${r.sec}초</td></tr>`).join('')}</table>`).join(''):'<p class="help">아직 기록이 없어요.</p>'}`;
-    $('#copylog').onclick=()=>{ const txt=`[${GAME_TITLE}]\n`+st.log.map(r=>`${localDay(r.at)} ${new Date(r.at).toTimeString().slice(0,5)}\t${r.label}\t첫시도 ${r.first===null?'—':r.first?'○':'✕'}\t시도 ${r.tries}\t다시듣기 ${r.replays}\t${r.sec}초`).join('\n');
-      navigator.clipboard.writeText(txt).then(()=>alert('복사했어요.'),()=>prompt('복사해 가세요',txt)); };
+    const firstTxt = r=>r.note ? r.note : (r.first===null||r.first===undefined ? '—' : r.first ? '○' : '✕');
+    tb.innerHTML=`${saveOK?'':'<p class="warn">이 기기에 기록을 저장하지 못하고 있어요(저장 공간 부족이나 비공개 창). 끝나면 바로 \'글로 복사\'해 두세요.</p>'}
+      <div class="recbar"><button class="sbtn pri" id="copylog">글로 복사</button><button class="sbtn" id="clrlog">기록 지우기</button></div>
+      <p class="help">'글로 복사'를 누른 뒤 문자나 카톡에 붙여 넣어 선생님께 보내 주세요.<br>첫 시도: 처음 답했을 때 맞았는지(○/✕). 시도: 확인을 누른 횟수. 다시 듣기: 스피커·카드·처음부터 다시 듣기를 누른 횟수. 도움: 정답을 반짝여 보여 주는 등 게임이 도와준 문항. '말로 정리하기'는 보호자님이 고른 답(스스로/도움 받아/아직 어려움)이 나와요. 걸린 시간에는 읽어 주는 시간도 들어 있어요.</p>
+      <div id="copybox"></div>
+      ${Object.keys(byDay).length?Object.entries(byDay).map(([d,rs])=>`<h3>${d}</h3><div class="tscroll"><table class="logt"><tr><th>시각</th><th>문항</th><th>첫 시도</th><th>시도</th><th>다시 듣기</th><th>도움</th><th>걸린 시간</th></tr>
+      ${rs.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toTimeString().slice(0,5)}</td><td>${r.label}</td><td>${firstTxt(r)}</td><td>${r.tries??''}</td><td>${r.replays??''}</td><td>${r.hint?'도움':''}</td><td>${r.sec??''}초</td></tr>`).join('')}</table></div>`).join(''):'<p class="help">아직 기록이 없어요.</p>'}`;
+    $('#copylog').onclick=()=>{
+      const stamps = STATIONS.map(s=>`${s.no}${st.stamps[s.id]?'✔':'–'}`).join(' ');
+      const txt=`[${GAME_TITLE}] 도장 ${stamps}\n(첫시도 ○/✕ · 시도 횟수 · 다시듣기 횟수 · 도움=게임이 정답을 보여 줌 · 시간은 읽어 주는 시간 포함)\n`+
+        st.log.map(r=>`${localDay(r.at)} ${new Date(r.at).toTimeString().slice(0,5)}\t${r.label}\t첫시도 ${firstTxt(r)}\t시도 ${r.tries??''}\t다시듣기 ${r.replays??''}${r.hint?'\t도움':''}\t${r.sec??''}초`).join('\n');
+      const showBox=()=>{ const b=$('#copybox'); b.innerHTML=`<p class="help">아래 글을 길게 눌러 모두 선택한 뒤 복사해 주세요.</p><textarea class="copyta" readonly></textarea>`; const ta=b.querySelector('textarea'); ta.value=txt; ta.focus(); ta.select(); };
+      try{
+        if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(txt).then(()=>alert('복사했어요. 문자나 카톡에 붙여 넣어 주세요.'),showBox);
+        else showBox();
+      }catch(e){ showBox(); }
+    };
     $('#clrlog').onclick=()=>{ if(confirm('기록을 모두 지울까요?')){ st.log=[]; save(); paintTP(); } };
   } else {
     tb.innerHTML=`<h3>보이기</h3>
